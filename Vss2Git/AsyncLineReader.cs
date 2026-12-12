@@ -16,6 +16,7 @@
 using System;
 using System.IO;
 using System.Text;
+using Hpdi.VssPhysicalLib;
 
 namespace Hpdi.Vss2Git
 {
@@ -54,7 +55,7 @@ namespace Hpdi.Vss2Git
         public event EventHandler DataReceived;
 
         public AsyncLineReader(Stream stream)
-            : this(stream, Encoding.Default, DEFAULT_BUFFER_SIZE, DEFAULT_MAX_LINE)
+            : this(stream, SystemEncoding.Default, DEFAULT_BUFFER_SIZE, DEFAULT_MAX_LINE)
         {
         }
 

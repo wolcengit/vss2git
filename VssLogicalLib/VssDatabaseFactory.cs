@@ -14,6 +14,7 @@
  */
 
 using System.Text;
+using Hpdi.VssPhysicalLib;
 
 namespace Hpdi.VssLogicalLib
 {
@@ -25,7 +26,7 @@ namespace Hpdi.VssLogicalLib
     {
         private readonly string path;
 
-        private Encoding encoding = Encoding.Default;
+        private Encoding encoding = SystemEncoding.Default;
         public Encoding Encoding
         {
             get { return encoding; }

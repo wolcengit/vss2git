@@ -19,6 +19,7 @@ using System.Reflection;
 using System.Text;
 using System.Windows.Forms;
 using Hpdi.VssLogicalLib;
+using Hpdi.VssPhysicalLib;
 
 namespace Hpdi.Vss2Git
 {
@@ -54,7 +55,7 @@ namespace Hpdi.Vss2Git
 
                 WriteSettings();
 
-                Encoding encoding = Encoding.Default;
+                Encoding encoding = SystemEncoding.Default;
                 EncodingInfo encodingInfo;
                 if (codePages.TryGetValue(encodingComboBox.SelectedIndex, out encodingInfo))
                 {
@@ -197,8 +198,9 @@ namespace Hpdi.Vss2Git
         {
             this.Text += " " + Assembly.GetExecutingAssembly().GetName().Version;
 
-            var defaultCodePage = Encoding.Default.CodePage;
-            var description = string.Format("System default - {0}", Encoding.Default.EncodingName);
+            var defaultEncoding = SystemEncoding.Default;
+            var defaultCodePage = defaultEncoding.CodePage;
+            var description = string.Format("System default - {0}", defaultEncoding.EncodingName);
             var defaultIndex = encodingComboBox.Items.Add(description);
             encodingComboBox.SelectedIndex = defaultIndex;
 

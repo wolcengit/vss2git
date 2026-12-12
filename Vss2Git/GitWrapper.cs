@@ -20,6 +20,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Text;
 using System.Threading;
+using Hpdi.VssPhysicalLib;
 
 namespace Hpdi.Vss2Git
 {
@@ -190,7 +191,7 @@ namespace Hpdi.Vss2Git
             {
                 // need to use a temporary file to specify the comment when not
                 // using the system default code page or it contains newlines
-                if (commitEncoding.CodePage != Encoding.Default.CodePage || comment.IndexOf('\n') >= 0)
+                if (commitEncoding.CodePage != SystemEncoding.Default.CodePage || comment.IndexOf('\n') >= 0)
                 {
                     logger.WriteLine("Generating temp file for comment: {0}", comment);
                     tempFile = new TempFile();

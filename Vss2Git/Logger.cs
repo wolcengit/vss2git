@@ -17,6 +17,7 @@ using System;
 using System.Globalization;
 using System.IO;
 using System.Text;
+using Hpdi.VssPhysicalLib;
 
 namespace Hpdi.Vss2Git
 {
@@ -40,7 +41,7 @@ namespace Hpdi.Vss2Git
         }
 
         public Logger(Stream baseStream)
-            : this(baseStream, Encoding.Default, CultureInfo.InvariantCulture)
+            : this(baseStream, SystemEncoding.Default, CultureInfo.InvariantCulture)
         {
         }
 

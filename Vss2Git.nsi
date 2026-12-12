@@ -57,15 +57,6 @@ ShowUnInstDetails show
 
 Function .onInit
   !insertmacro MULTIUSER_INIT
-  ClearErrors
-  ReadRegStr $1 HKLM "SOFTWARE\Microsoft\NET Framework Setup\NDP\v3.5" "InstallPath"
-  IfErrors 0 continue
-  ReadRegStr $1 HKLM "SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full" "InstallPath"
-  IfErrors 0 continue
-  MessageBox MB_YESNO|MB_ICONQUESTION \
-    "Microsoft .NET Framework 3.5 or later is required but not detected. Continue installation?" IDYES continue
-  Abort
-continue:
 FunctionEnd
 
 Section "Program" SEC01
@@ -74,11 +65,7 @@ Section "Program" SEC01
   CreateDirectory "$SMPROGRAMS\Vss2Git"
   CreateShortCut "$SMPROGRAMS\Vss2Git\Vss2Git.lnk" "$INSTDIR\Vss2Git.exe"
   CreateShortCut "$DESKTOP\Vss2Git.lnk" "$INSTDIR\Vss2Git.exe"
-  File "Vss2Git\bin\Release\Vss2Git.exe"
-  File "Vss2Git\bin\Release\Vss2Git.exe.config"
-  File "Vss2Git\bin\Release\Hpdi.VssLogicalLib.dll"
-  File "Vss2Git\bin\Release\Hpdi.VssPhysicalLib.dll"
-  File "Vss2Git\bin\Release\Hpdi.HashLib.dll"
+  File "publish\Vss2Git\Vss2Git.exe"
 SectionEnd
 
 Section "Docs" SEC02
@@ -126,10 +113,6 @@ Section Uninstall
   Delete "$INSTDIR\Vss2Git.html"
   Delete "$INSTDIR\LICENSE.txt"
   Delete "$INSTDIR\LICENSE.html"
-  Delete "$INSTDIR\Hpdi.HashLib.dll"
-  Delete "$INSTDIR\Hpdi.VssPhysicalLib.dll"
-  Delete "$INSTDIR\Hpdi.VssLogicalLib.dll"
-  Delete "$INSTDIR\Vss2Git.exe.config"
   Delete "$INSTDIR\Vss2Git.exe"
 
   Delete "$SMPROGRAMS\Vss2Git\Uninstall.lnk"

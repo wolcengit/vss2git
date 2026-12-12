@@ -33,7 +33,7 @@ namespace Hpdi.VssDump
 
         static void Main(string[] args)
         {
-            Console.OutputEncoding = Encoding.Default;
+            Console.OutputEncoding = SystemEncoding.Default;
 
             var invalidArg = false;
             var argIndex = 0;
@@ -175,7 +175,7 @@ namespace Hpdi.VssDump
         {
             try
             {
-                var itemFile = new ItemFile(filename, Encoding.Default);
+                var itemFile = new ItemFile(filename, SystemEncoding.Default);
                 itemFile.Header.Header.Dump(Console.Out);
                 itemFile.Header.Dump(Console.Out);
                 var record = itemFile.GetNextRecord(true);
@@ -208,7 +208,7 @@ namespace Hpdi.VssDump
         {
             try
             {
-                var nameFile = new NameFile(filename, Encoding.Default);
+                var nameFile = new NameFile(filename, SystemEncoding.Default);
                 nameFile.Header.Header.Dump(Console.Out);
                 nameFile.Header.Dump(Console.Out);
                 var name = nameFile.GetNextName();

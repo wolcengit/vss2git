@@ -10,7 +10,7 @@ The Vss2Git project contains several components:
   * **VssPhysicalLib** is a set of low-level classes for reading the various data files that make up a VSS database.
   * **HashLib** is a generic stateless hashing API that currently provides 16- and 32-bit [CRC](http://en.wikipedia.org/wiki/Cyclic_redundancy_check) generation.
 
-All components are written in C# using the Microsoft [.NET Framework](https://www.microsoft.com/net).
+All components are written in C# using [.NET 8](https://dotnet.microsoft.com/download/dotnet/8.0). The GUI targets Windows; command-line tools are published as self-contained single-file Windows x64 executables.
 
 ## How is it licensed? ##
 
